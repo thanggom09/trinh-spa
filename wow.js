@@ -1,13 +1,15 @@
 // Bản wow: lụa vàng (WebGL) và kính soi da theo thanh cuộn
 const it = matchMedia("(prefers-reduced-motion: reduce)").matches;
-const dau = document.querySelector(".dau"), soi = document.querySelector(".soi"), muc = [...soi.querySelectorAll("li")];
+const dau = document.querySelector(".dau"), soi = document.querySelector(".soi"), muc = soi ? [...soi.querySelectorAll("li")] : [];
+const kinhDv = document.querySelector(".vong-dv"), man = document.querySelector(".man");
 const vong = document.querySelector(".vong i"), kep = (x) => Math.min(1, Math.max(0, x));
 // Màn hình quá thấp hoặc máy tắt hiệu ứng: xếp 4 dịch vụ lần lượt, không ghim kính
-const tinh = it || innerHeight < 600;
+const tinh = it || !soi || innerHeight < 600;
 if (!tinh) document.documentElement.classList.add("dong");
 
 function cuon() {
   dau.classList.toggle("cuon", scrollY > 30);
+  if (kinhDv && !it) kinhDv.style.setProperty("--xoay", `${scrollY / innerHeight * 260}deg`);
   if (tinh) return;
   const o = soi.getBoundingClientRect();
   const p = kep((dau.offsetHeight - o.top) / (o.height - innerHeight + dau.offsetHeight));
@@ -24,7 +26,7 @@ addEventListener("resize", cuon);
 cuon();
 
 // Nút đặt lịch trong kính: chọn sẵn dịch vụ rồi cuộn tới form
-soi.addEventListener("click", (e) => {
+soi?.addEventListener("click", (e) => {
   const a = e.target.closest("[data-dv]");
   if (!a) return;
   e.preventDefault();
@@ -86,6 +88,7 @@ void main() {
   const ve = (t) => {
     t0 ||= t;
     for (const k of ["x", "y", "z"]) chuot[k] += (chuot["t" + k] - chuot[k]) * .06;
+    if (kinhDv && !it) { kinhDv.style.setProperty("--ngang", `${(chuot.x * 6).toFixed(2)}deg`); kinhDv.style.setProperty("--ngua", `${(-chuot.y * 6).toFixed(2)}deg`); }
     S += (scrollY / innerHeight - S) * .1;
     gl.uniform2f(u.R, cv.width, cv.height);
     gl.uniform1f(u.T, it ? 6 : t / 1000);
@@ -99,7 +102,7 @@ void main() {
   if (it) ve(0);
   else {
     // Ngừng vẽ khi đã cuộn qua phần có lụa, để đỡ tốn pin
-    const lap = (t) => { cu = 0; if (soi.getBoundingClientRect().bottom > 0) { ve(t); cu = requestAnimationFrame(lap); } };
+    const lap = (t) => { cu = 0; if ((soi || man).getBoundingClientRect().bottom > 0) { ve(t); cu = requestAnimationFrame(lap); } };
     const chay = () => { if (!cu) cu = requestAnimationFrame(lap); };
     addEventListener("scroll", chay, { passive: true });
     chay();
