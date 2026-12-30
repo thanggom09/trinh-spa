@@ -20,8 +20,9 @@ img, iframe { display: block; max-width: 100%; }
 h1, h2, h3, p, ul, dl, dd { margin: 0; padding: 0; }
 ul { list-style: none; }
 h1, h2, h3 { font-family: Philosopher, Mulish, "Segoe UI", sans-serif; font-weight: 700; text-wrap: balance; }
-h1 { font-size: clamp(2.05rem, 3.6vw, 3rem); line-height: 1.2; }
-h2 { font-size: 1.75rem; line-height: 1.35; }
+h1 { font-size: clamp(2.15rem, 4vw, 3.3rem); line-height: 1.2; }
+h2 { font-size: clamp(1.9rem, 3vw, 2.4rem); line-height: 1.25; }
+h2::after { content: ""; display: block; width: 72px; height: 4px; margin-top: 12px; border-radius: 2px; background: var(--anh-kim); }
 a { color: var(--vang-dam); text-underline-offset: 3px; }
 a[href^="tel:"] { white-space: nowrap; }
 :focus-visible { outline: 3px solid var(--vang-dam); outline-offset: 2px; }
@@ -83,7 +84,8 @@ details p { padding: 0 20px 18px 38px; }
 /* Trang dịch vụ */
 .bai { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 72px; padding: 56px var(--le) 80px; }
 .mo-bai { margin-top: 14px; max-width: 58ch; font-size: 1.1875rem; }
-.bai h2 { margin-top: 52px; margin-bottom: 14px; }
+.bai h1 { font-size: clamp(2.6rem, 5vw, 3.8rem); }
+.bai h2 { margin-top: 64px; margin-bottom: 24px; }
 dl { display: grid; gap: 14px; }
 dt { font-family: Philosopher, Mulish, "Segoe UI", sans-serif; font-size: 1.25rem; font-weight: 700; line-height: 1.35; }
 dd { margin-top: 4px; }
