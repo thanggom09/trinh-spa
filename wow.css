@@ -1,0 +1,85 @@
+/* Bản wow: lụa vàng chuyển động, chữ ký tự viết, kính soi da. Dùng thêm sau style.css. */
+html { background: #fffaf0; }
+.wow { background: none; }
+#lua { position: fixed; inset: 0; z-index: -1; width: 100%; height: 100%; }
+/* Màn kem làm dịu lụa ở phần có nhiều chữ */
+.soi::before { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent, rgb(255 250 240 / .7) 90svh); }
+.soi, .soi ul { position: relative; }
+.man-chu::before { content: ""; position: absolute; inset: -60px -80px; z-index: -1; background: radial-gradient(closest-side, rgb(255 251 242 / .85), transparent); }
+.wow .dau { background: none; border-color: transparent; transition: background-color .3s, border-color .3s; }
+.wow .dau.cuon { background: rgb(255 250 240 / .94); border-color: var(--vien); }
+.lan-dau, .hoi-dap, .duong-di { background: #fff; }
+
+/* Mở màn */
+.man { position: relative; display: flex; align-items: center; height: 100svh; min-height: 640px; max-height: 1000px; margin-top: -110px; padding: 110px var(--le) 200px; overflow: hidden; }
+.man-anh { position: absolute; right: max(0px, calc(var(--le) - 90px)); bottom: 0; height: calc(100% - 96px); width: auto; max-width: none; aspect-ratio: 1; mask: linear-gradient(transparent, #000 9% 58%, transparent 77%), radial-gradient(ellipse 46% 62% at 50% 48%, #000 62%, transparent 100%); mask-composite: intersect; }
+.man-chu { position: relative; max-width: 560px; }
+.man h1 { font-size: clamp(2.5rem, 4.5vw, 4.1rem); line-height: 1.12; }
+.man-chu p { margin: 18px 0 26px; font-size: 1.1875rem; }
+.ky { position: absolute; left: calc(var(--le) - 10px); bottom: 28px; width: min(64vw, 860px); aspect-ratio: 790 / 190; pointer-events: none; }
+.ky i { display: block; height: 100%; background: linear-gradient(105deg, #4a2c04 0 32%, #c98f17 43%, #ffe9a3 50%, #c98f17 57%, #4a2c04 68% 100%) 100% 0 / 320% 100%; mask: url(images/chu-ky.webp) 50% 50% / contain no-repeat; }
+
+/* Kính soi da */
+.soi-chu h2 { font-size: clamp(3.2rem, 8vw, 7rem); line-height: 1.05; }
+.soi-chu h2::after { width: 96px; margin-top: 20px; }
+.soi-chu p { max-width: 38ch; margin-top: 22px; font-size: 1.1875rem; }
+.soi-nut { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; }
+.soi li, .vong { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 64px; align-items: center; padding-inline: var(--le); }
+.kinh { justify-self: center; width: var(--k); aspect-ratio: 1; }
+.soi { --k: min(62svh, 38vw, 600px); padding-block: 40px; }
+.soi li { padding-block: 32px; }
+.vong { display: none; }
+
+.dong .soi { height: 520vh; padding: 0; }
+.dong .soi-khung { position: sticky; top: 110px; height: calc(100svh - 110px); overflow: hidden; }
+.dong .soi ul { display: grid; grid-template-rows: 100%; height: 100%; }
+.dong .soi li { grid-area: 1 / 1; padding-block: 0; pointer-events: none; }
+.dong .vong { display: grid; position: absolute; inset: 0; }
+.vong i { position: relative; justify-self: center; width: calc(var(--k) + 30px); aspect-ratio: 1; border-radius: 50%; background: conic-gradient(from var(--xoay, 0deg), #b87f12, #f0cb62 12%, #fff6cf 20%, #e0b13a 30%, #a9720c 45%, #f0cb62 58%, #fff6cf 66%, #cf9a24 80%, #b87f12); box-shadow: 0 30px 70px rgb(138 96 16 / .34), inset 0 0 0 1px rgb(120 80 0 / .35); }
+.vong i::after { content: ""; position: absolute; inset: 13px; border-radius: 50%; background: #fffaf0; box-shadow: 0 0 0 1px rgb(120 80 0 / .3); }
+.kinh img { width: 100%; height: 100%; }
+.dong .kinh img { clip-path: circle(calc(var(--mo, 0) * 72%)); transform: scale(calc(1.14 - var(--mo, 0) * .14)); }
+.dong .soi li:first-child { --mo: 1; }
+.dong .soi li.qua .kinh { visibility: hidden; }
+.dong .soi-chu { opacity: 0; visibility: hidden; transform: translateY(28px); transition: opacity .35s, transform .5s cubic-bezier(.2, .8, .2, 1), visibility 0s .35s; }
+.dong .soi li.dang .soi-chu { opacity: 1; visibility: visible; transform: none; pointer-events: auto; transition-delay: .12s, .12s, 0s; }
+
+/* Đặt lịch */
+.hen { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 24px 64px; align-items: start; padding: 90px var(--le); background: linear-gradient(#fdf5e0, #f8efd6); }
+.hen > div p { margin-top: 14px; }
+.hen form { position: relative; margin: 0; padding: 44px; background: #fffdf8; box-shadow: inset 0 0 0 1px #e0b13a, 0 24px 60px rgb(138 96 16 / .14); }
+.hen form::before { content: ""; position: absolute; inset: 8px; border: 1px solid #efdcae; pointer-events: none; }
+
+@media (max-width: 860px) {
+  .man { display: block; height: auto; max-height: none; min-height: 0; margin-top: -122px; padding: calc(122px + 100vw) 20px 40px; }
+  .man-anh { top: 110px; right: 0; bottom: auto; width: 100%; height: auto; mask: linear-gradient(transparent, #000 12% 60%, transparent 78%), linear-gradient(90deg, transparent, #000 14% 86%, transparent); mask-composite: intersect; }
+  .ky { top: calc(116px + 72vw); bottom: auto; left: 16px; width: calc(100% - 32px); }
+  .man .nut { width: 100%; }
+  .soi { --k: min(70vw, 38svh); }
+  .soi li, .vong { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .dong .soi-khung { top: 122px; height: calc(100svh - 122px); }
+  .dong .soi li, .dong .vong { grid-template-rows: calc(var(--k) + 40px) 1fr; align-items: center; }
+  .dong .soi-chu { align-self: start; }
+  .vong i { width: calc(var(--k) + 22px); }
+  .vong i::after { inset: 9px; }
+  .soi-chu h2 { font-size: clamp(2.6rem, 12vw, 3.6rem); }
+  .soi-chu h2::after { margin-top: 10px; }
+  .soi-chu p { margin-top: 14px; padding-right: 44px; font-size: 1.0625rem; }
+  .hen { grid-template-columns: minmax(0, 1fr); padding-block: 56px; }
+  .hen form { padding: 30px 24px; }
+}
+
+@media (max-width: 860px) and (max-height: 760px) {
+  .dong .soi { --k: min(66vw, 30svh); }
+  .dong .soi li, .dong .vong { gap: 4px; }
+  .soi-chu p { margin-top: 10px; line-height: 1.55; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ky { mask: linear-gradient(100deg, #000 48%, transparent 52%) 100% 0 / 230% 100%; animation: viet 2.6s .5s cubic-bezier(.45, .05, .4, 1) both; }
+  .ky i { animation: loe 2.2s 2.7s ease-in-out both; }
+  .man-anh { animation: hien 1.6s ease-out both; }
+}
+@keyframes viet { from { mask-position: 100% 0; } to { mask-position: 0 0; } }
+@keyframes loe { from { background-position: 100% 0; } to { background-position: 0 0; } }
+@keyframes hien { from { opacity: 0; transform: translateX(36px); } }

@@ -10,8 +10,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;600;700&amp;family=Philosopher:wght@700&amp;display=swap">
 <link rel="stylesheet" href="style.css?v=22">
+<link rel="stylesheet" href="wow.css?v=4">
 </head>
-<body>
+<body class="wow">
+<canvas id="lua" aria-hidden="true"></canvas>
 <header class="dau">
   <a class="logo" href="index.html"><img src="images/logo.png" alt="Trinh Spa, trang chủ" width="600" height="436"></a>
   <nav aria-label="Menu chính">
@@ -24,12 +26,31 @@
 </header>
 
 <main>
-<section class="mo-dau">
-  <img class="chan-dung" src="images/trinh-spa.jpg" alt="Chủ Trinh Spa, phía dưới là chữ ký Trinh Spa Beauty &amp; Academy" width="1080" height="1080">
-  <div class="mo-dau-chu" id="dat-lich">
+<section class="man">
+  <img class="man-anh" src="images/trinh-spa.jpg" alt="Chủ Trinh Spa" width="1080" height="1080">
+  <div class="man-chu">
     <h1>Chuyên trị nám, mụn, sẹo và triệt lông</h1>
-    <p>Quý khách vui lòng hẹn trước để được xem da kỹ hơn. Khi cần gấp, xin gọi <a href="tel:0981485029">0981 485 029</a>.</p>
-    <form id="form-dat" novalidate>
+    <p>Quý khách vui lòng hẹn trước để được xem da kỹ hơn.</p>
+    <a class="nut" href="#dat-lich"><svg class="bt" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 2.8v4M16 2.8v4"/></svg>Đặt lịch xem da</a>
+  </div>
+  <div class="ky" role="img" aria-label="Chữ ký Trinh Spa Beauty &amp; Academy"><i></i></div>
+</section>
+
+<section class="soi" aria-label="Dịch vụ">
+  <div class="soi-khung">
+    <div class="vong" aria-hidden="true"><i></i></div>
+    <ul>
+      <li><div class="kinh"><img src="images/kinh-tri-nam.webp" alt="Lát cắt da có đốm nám và hắc tố tích dưới da" width="1100" height="1100"></div><div class="soi-chu"><h2>Trị nám</h2><p>Nám mảng, nám chân sâu, nám hỗn hợp. Spa xem da trước để biết nám nông hay sâu, rồi mới tư vấn cách làm.</p><p class="soi-nut"><a class="nut" href="?dv=tri-nam#dat-lich" data-dv="tri-nam"><svg class="bt" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 2.8v4M16 2.8v4"/></svg>Đặt lịch</a><a href="tri-nam.html">Tìm hiểu thêm về trị nám</a></p></div></li>
+      <li><div class="kinh"><img src="images/kinh-tri-mun.webp" alt="Lát cắt da có nốt mụn viêm, bã nhờn bít tắc" width="1100" height="1100"></div><div class="soi-chu"><h2>Trị mụn</h2><p>Mụn ẩn, mụn đầu đen, mụn viêm. Với mụn bọc to và đau, quý khách nên khám bác sĩ da liễu trước.</p><p class="soi-nut"><a class="nut" href="?dv=tri-mun#dat-lich" data-dv="tri-mun"><svg class="bt" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 2.8v4M16 2.8v4"/></svg>Đặt lịch</a><a href="tri-mun.html">Tìm hiểu thêm về trị mụn</a></p></div></li>
+      <li><div class="kinh"><img src="images/kinh-tri-seo.webp" alt="Ba dạng sẹo rỗ: đáy nhọn, đáy vuông, lượn sóng" width="1100" height="1100"></div><div class="soi-chu"><h2>Trị sẹo</h2><p>Sẹo rỗ và vết thâm sau mụn. Nếu da còn mụn viêm, nên xử lý mụn ổn định trước khi trị sẹo.</p><p class="soi-nut"><a class="nut" href="?dv=tri-seo#dat-lich" data-dv="tri-seo"><svg class="bt" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 2.8v4M16 2.8v4"/></svg>Đặt lịch</a><a href="tri-seo.html">Tìm hiểu thêm về trị sẹo</a></p></div></li>
+      <li><div class="kinh"><img src="images/kinh-triet-long.webp" alt="Đầu chiếu ánh sáng xuống nang lông" width="1100" height="1100"></div><div class="soi-chu"><h2>Triệt lông</h2><p>Mép, nách, tay, chân, bikini. Lông mọc theo chu kỳ nên cần thực hiện nhiều buổi.</p><p class="soi-nut"><a class="nut" href="?dv=triet-long#dat-lich" data-dv="triet-long"><svg class="bt" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 2.8v4M16 2.8v4"/></svg>Đặt lịch</a><a href="triet-long.html">Tìm hiểu thêm về triệt lông</a></p></div></li>
+    </ul>
+  </div>
+</section>
+
+<section class="hen" id="dat-lich">
+  <div><h2>Đặt lịch</h2><p>Khi cần gấp, quý khách xin gọi <a href="tel:0981485029">0981 485 029</a>.</p><p>Chi phí tùy vùng làm và tình trạng da. Quý khách vui lòng gọi hoặc nhắn Zalo để được tư vấn trước khi đến.</p></div>
+  <form id="form-dat" novalidate>
       <div class="o o-ten"><label for="ten">Họ và tên quý khách</label><input id="ten" name="ten" autocomplete="name" aria-describedby="loi-ten"><p class="bao-loi" id="loi-ten" aria-live="polite"></p></div>
       <div class="o"><label for="dich-vu">Dịch vụ</label><select id="dich-vu" name="dichvu"><option data-slug="tri-nam">Trị nám</option><option data-slug="tri-mun">Trị mụn</option><option data-slug="tri-seo">Trị sẹo</option><option data-slug="triet-long">Triệt lông</option></select></div>
       <div class="o"><label for="ngay">Ngày hẹn</label><input id="ngay" name="ngay" type="date"></div>
@@ -37,18 +58,6 @@
       <button class="nut" type="submit"><svg class="bt" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.8c-5 0-8.7 3.2-8.7 7.4 0 2.4 1.2 4.5 3.2 5.8l-.6 3.4 3.6-1.9c.8.2 1.6.2 2.5.2 5 0 8.7-3.2 8.7-7.5S17 3.8 12 3.8Z"/><path d="M8.3 11.3h7.4"/></svg>Nhắn Zalo đặt lịch</button>
       <p class="bao" id="bao" aria-live="polite">Lời nhắn sẽ được chép sẵn, quý khách chỉ cần dán vào Zalo và gửi.</p>
     </form>
-  </div>
-</section>
-
-<section class="dich-vu">
-  <h2>Dịch vụ</h2>
-  <ul>
-    <li><h3><a href="tri-nam.html">Trị nám</a></h3><p>Nám mảng, nám chân sâu, nám hỗn hợp. Spa xem da trước để biết nám nông hay sâu, rồi mới tư vấn cách làm.</p></li>
-    <li><h3><a href="tri-mun.html">Trị mụn</a></h3><p>Mụn ẩn, mụn đầu đen, mụn viêm. Với mụn bọc to và đau, quý khách nên khám bác sĩ da liễu trước.</p></li>
-    <li><h3><a href="tri-seo.html">Trị sẹo</a></h3><p>Sẹo rỗ và vết thâm sau mụn. Nếu da còn mụn viêm, nên xử lý mụn ổn định trước khi trị sẹo.</p></li>
-    <li><h3><a href="triet-long.html">Triệt lông</a></h3><p>Mép, nách, tay, chân, bikini. Lông mọc theo chu kỳ nên cần thực hiện nhiều buổi.</p></li>
-  </ul>
-  <p class="gia">Chi phí tùy vùng làm và tình trạng da. Quý khách vui lòng gọi hoặc nhắn Zalo để được tư vấn trước khi đến.</p>
 </section>
 
 <section class="lan-dau">
@@ -89,5 +98,6 @@
   <a class="kenh kenh-fb" href="https://www.facebook.com/Trinhspa.academy" target="_blank" rel="noopener" aria-label="Fanpage Facebook Trinh Spa" title="Fanpage Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.5V4.4c-.3 0-1.2-.1-2.2-.1-2.2 0-3.8 1.4-3.8 3.9v2.3H8v3h2.5V21z"/></svg></a>
 </div>
 <script src="site.js"></script>
+<script src="wow.js?v=5"></script>
 </body>
 </html>
