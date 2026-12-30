@@ -52,13 +52,17 @@ a[href^="tel:"] { white-space: nowrap; }
 /* Mở đầu: ảnh chủ spa và form đặt lịch */
 .mo-dau { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); background: var(--nen-anh); }
 .chan-dung { view-transition-name: chu-spa; width: 100%; height: 100%; min-height: 720px; object-fit: cover; object-position: 50% 100%; }
+.hinh-da { view-transition-name: none; object-fit: contain; object-position: 50% 50%; max-height: 720px; padding: 20px; background: linear-gradient(90deg, #fffdf7, var(--nen-anh)); }
+.hoi-chu { display: flex; align-items: center; gap: 20px; margin-top: 30px; }
+.hoi-chu img { view-transition-name: chu-spa; flex: none; width: 168px; height: 168px; padding: 5px; border-radius: 50%; background: var(--anh-kim); box-shadow: 0 8px 22px rgb(138 96 16 / .24); }
+.hoi-chu p { margin: 0; max-width: 11em; }
 .mo-dau-chu { align-self: center; padding: 16px var(--le) 16px 56px; }
 .mo-dau-chu > p { margin-top: 12px; }
 .mo-dich-vu h1 { font-size: clamp(3rem, 6.4vw, 5.2rem); line-height: 1.1; }
 .mo-dich-vu h1 + p { max-width: 36ch; margin-top: 18px; font-size: 1.25rem; }
 .mo-dich-vu .nut { margin-top: 28px; }
 form .nut { justify-self: start; margin-top: 4px; }
-form { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 26px; }
+form { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; margin-top: 26px; }
 .o-ten, .o-rong, form .nut, .bao { grid-column: 1 / -1; }
 label { display: block; margin-bottom: 5px; font-size: 1rem; font-weight: 600; }
 input, select, textarea { width: 100%; min-height: 48px; padding: 10px 12px; border: 1px solid #a38f55; border-radius: 6px; background: #fff; color: var(--chu); font: inherit; }
@@ -151,9 +155,13 @@ dd { margin-top: 4px; }
   .mo-dau, .lan-dau, .hoi-dap, .duong-di { grid-template-columns: minmax(0, 1fr); }
   .chan-dung { height: auto; min-height: 0; aspect-ratio: 1; }
   .mo-dau-chu { padding: 26px 20px 36px; }
+  .hoi-chu { gap: 16px; margin-top: 24px; }
+  .hoi-chu img { width: 116px; height: 116px; padding: 4px; }
   .dich-vu, .lan-dau, .hoi-dap, .duong-di { padding-top: 56px; }
   .dich-vu ul, .lan-dau div, .o-loai, .o-loai.ba, .o-vung { grid-template-columns: minmax(0, 1fr); }
   .duong-di iframe { height: 300px; }
+  form { column-gap: 10px; }
+  select, input[type="date"] { padding-inline: 8px 6px; }
   form .nut { justify-self: stretch; }
   .bai { padding-bottom: 56px; }
   .bai h2 { margin-top: 48px; }

@@ -17,7 +17,7 @@ if (form) {
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
     if (!ten.value.trim()) {
-      loi.textContent = "Nhập tên để spa biết cách xưng hô.";
+      loi.textContent = "Quý khách vui lòng nhập tên để spa tiện xưng hô.";
       ten.setAttribute("aria-invalid", "true");
       ten.focus();
       return;
@@ -26,6 +26,7 @@ if (form) {
     const dong = [`Chào Trinh Spa, tôi là ${d.get("ten").trim()}.`, `Tôi muốn đặt lịch: ${d.get("dichvu")}.`];
     if (d.get("ngay")) dong.push(`Ngày mong muốn: ${d.get("ngay").split("-").reverse().join("/")}.`);
     if (d.get("ghichu").trim()) dong.push(d.get("ghichu").trim());
+    dong.push("Nhờ spa xác nhận lịch giúp tôi, xin cảm ơn.");
     const loiNhan = dong.join("\n");
 
     // Chép trước, rồi mở Zalo: trình duyệt chỉ cho chép khi trang còn đang được chọn
@@ -33,9 +34,9 @@ if (form) {
     window.open(`https://zalo.me/${ZALO}`, "_blank", "noopener");
     try {
       await chep;
-      bao.textContent = "Đã chép lời nhắn. Dán vào khung chat Zalo rồi gửi để đặt lịch.";
+      bao.textContent = "Đã chép lời nhắn. Quý khách vui lòng dán vào khung chat Zalo và gửi để đặt lịch.";
     } catch {
-      bao.textContent = `Chép lời nhắn này rồi gửi qua Zalo: ${loiNhan}`;
+      bao.textContent = `Quý khách vui lòng chép lời nhắn này và gửi qua Zalo: ${loiNhan}`;
     }
   });
 }
