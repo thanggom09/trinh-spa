@@ -1,6 +1,12 @@
 /* Bản wow: lụa vàng chuyển động, chữ ký tự viết, kính soi da. Dùng thêm sau style.css. */
 html { background: #fffaf0; }
 .wow { background: none; }
+/* Đầu trang: logo lớn, ba nút liên hệ nâng lên */
+:root { --dau: 134px; --logo: 116px; --nut: 76px; }
+html { scroll-padding-top: calc(var(--dau) + 14px); }
+.wow .dau { height: var(--dau); }
+.wow .logo img { height: var(--logo); }
+.wow .thanh-goi { bottom: var(--nut); }
 #lua { position: fixed; inset: 0; z-index: -1; width: 100%; height: 100%; }
 /* Màn kem làm dịu lụa ở phần có nhiều chữ */
 .soi::before { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent, rgb(255 250 240 / .7) 90svh); }
@@ -12,7 +18,7 @@ html { background: #fffaf0; }
 .bai { display: flow-root; }
 
 /* Mở màn */
-.man { position: relative; display: flex; align-items: center; height: 100svh; min-height: 640px; max-height: 1000px; margin-top: -110px; padding: 110px var(--le) 200px; overflow: hidden; }
+.man { position: relative; display: flex; align-items: center; height: 100svh; min-height: 640px; max-height: 1000px; margin-top: calc(-1 * var(--dau)); padding: var(--dau) var(--le) 200px; overflow: hidden; }
 .man-anh { view-transition-name: chu-spa; position: absolute; right: max(0px, calc(var(--le) - 90px)); bottom: 0; height: calc(100% - 96px); width: auto; max-width: none; aspect-ratio: 1; mask: linear-gradient(transparent, #000 9% 58%, transparent 77%), radial-gradient(ellipse 46% 62% at 50% 48%, #000 62%, transparent 100%); mask-composite: intersect; }
 .man-chu { position: relative; max-width: 560px; }
 .man h1 { font-size: clamp(2.5rem, 4.5vw, 4.1rem); line-height: 1.12; }
@@ -32,7 +38,7 @@ html { background: #fffaf0; }
 .vong { display: none; }
 
 .dong .soi { height: 520vh; padding: 0; }
-.dong .soi-khung { position: sticky; top: 110px; height: calc(100svh - 110px); overflow: hidden; }
+.dong .soi-khung { position: sticky; top: var(--dau); height: calc(100svh - var(--dau)); overflow: hidden; }
 .dong .soi ul { display: grid; grid-template-rows: 100%; height: 100%; }
 .dong .soi li { grid-area: 1 / 1; padding-block: 0; pointer-events: none; }
 .dong .vong { display: grid; position: absolute; inset: 0; }
@@ -77,13 +83,15 @@ html { background: #fffaf0; }
   .man-dv .hoi-chu img { width: 116px; height: 116px; }
 }
 @media (max-width: 860px) {
-  .man { display: block; height: auto; max-height: none; min-height: 0; margin-top: -122px; padding: calc(122px + 100vw) 20px 40px; }
-  .man-anh { top: 110px; right: 0; bottom: auto; width: 100%; height: auto; mask: linear-gradient(transparent, #000 12% 60%, transparent 78%), linear-gradient(90deg, transparent, #000 14% 86%, transparent); mask-composite: intersect; }
-  .ky { top: calc(116px + 72vw); bottom: auto; left: 16px; width: calc(100% - 32px); }
+  :root { --dau: 138px; --logo: 72px; --nut: 60px; }
+  .man { display: block; height: auto; max-height: none; min-height: 0; margin-top: calc(-1 * var(--dau)); padding: calc(var(--dau) + 100vw) 20px 40px; }
+  .man-anh { top: calc(var(--dau) - 12px); right: 0; bottom: auto; width: 100%; height: auto; mask: linear-gradient(transparent, #000 12% 60%, transparent 78%), linear-gradient(90deg, transparent, #000 14% 86%, transparent); mask-composite: intersect; }
+  .ky { top: calc(var(--dau) - 6px + 72vw); bottom: auto; left: 16px; width: calc(100% - 32px); }
   .man .nut { width: 100%; }
+  .man .man-chu > p { padding-right: 52px; }
   .soi { --k: min(70vw, 38svh); }
   .soi li, .vong { grid-template-columns: minmax(0, 1fr); gap: 20px; }
-  .dong .soi-khung { top: 122px; height: calc(100svh - 122px); }
+  .dong .soi-khung { top: var(--dau); height: calc(100svh - var(--dau)); }
   .dong .soi li, .dong .vong { grid-template-rows: calc(var(--k) + 40px) 1fr; align-items: center; }
   .dong .soi-chu { align-self: start; }
   .vong i { width: calc(var(--k) + 22px); }
@@ -91,7 +99,7 @@ html { background: #fffaf0; }
   .soi-chu h2 { font-size: clamp(2.6rem, 12vw, 3.6rem); }
   .soi-chu h2::after { margin-top: 10px; }
   .soi-chu p { margin-top: 14px; padding-right: 44px; font-size: 1.0625rem; }
-  .man-dv { --k: min(72vw, 40svh); display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; padding: 148px 20px 40px; }
+  .man-dv { --k: min(72vw, 40svh); display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; padding: calc(var(--dau) + 26px) 20px 40px; }
   .kinh-dv { gap: 22px; }
   .man-dv .ky { width: min(74vw, 320px); }
   .hen { grid-template-columns: minmax(0, 1fr); padding-block: 56px; }
@@ -99,7 +107,7 @@ html { background: #fffaf0; }
 }
 
 @media (max-width: 860px) and (max-height: 760px) {
-  .dong .soi { --k: min(66vw, 30svh); }
+  .dong .soi { --k: min(66vw, 25svh); }
   .dong .soi li, .dong .vong { gap: 4px; }
   .soi-chu p { margin-top: 10px; line-height: 1.55; }
 }
