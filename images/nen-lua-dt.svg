@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="375" height="122" viewBox="0 0 375 122" preserveAspectRatio="none"><defs>
+<linearGradient id="n" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#fffdf7"/><stop offset="1" stop-color="#fff6df"/></linearGradient>
+<linearGradient id="a" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#fbeec9"/><stop offset=".45" stop-color="#fffaf0"/><stop offset="1" stop-color="#f3d98f"/></linearGradient>
+<linearGradient id="b" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#f1d488"/><stop offset=".5" stop-color="#fdf3d6"/><stop offset="1" stop-color="#efcf7c"/></linearGradient>
+<linearGradient id="k" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#cf9a24"/><stop offset=".35" stop-color="#ffe9a3"/><stop offset=".65" stop-color="#d3a02b"/><stop offset="1" stop-color="#f0cb62"/></linearGradient></defs>
+<rect width="375" height="122" fill="url(#n)"/>
+<path d="M0 63C52 68 92 60 124 40S186 26 214 44S318 60 375 45V122H0Z" fill="url(#a)"/>
+<path d="M0 71C58 74 100 66 134 49S190 38 216 51S320 66 375 53V122H0Z" fill="url(#b)" opacity=".55"/>
+<path d="M0 63C52 68 92 60 124 40S186 26 214 44S318 60 375 45" fill="none" stroke="url(#k)" stroke-width="1.5" vector-effect="non-scaling-stroke"/>
+<path d="M0 71C58 74 100 66 134 49S190 38 216 51" fill="none" stroke="url(#k)" stroke-width=".8" opacity=".8" vector-effect="non-scaling-stroke"/>
+</svg>

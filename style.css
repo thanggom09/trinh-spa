@@ -14,7 +14,7 @@
 
 * { box-sizing: border-box; }
 @view-transition { navigation: auto; }
-html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+html { scroll-behavior: smooth; scroll-padding-top: 124px; }
 body { margin: 0; background: #fff; color: var(--chu); font: 400 1.0625rem/1.7 Mulish, "Segoe UI", system-ui, sans-serif; }
 ::selection { background: var(--vang); color: var(--chu); }
 img, iframe { display: block; max-width: 100%; }
@@ -36,14 +36,19 @@ a[href^="tel:"] { white-space: nowrap; }
 .bt { flex: none; width: 21px; height: 21px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 
 .mo-dau, .cuoi { border-block: 2px solid; border-image: var(--anh-kim) 1; border-inline: 0; }
-.dau { view-transition-name: dau; position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 30px; height: 80px; padding-inline: var(--le); background: #fff; border-bottom: 1px solid var(--ke); }
+.dau { view-transition-name: dau; position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: 30px; height: 110px; padding-inline: var(--le); background: #fff; border-bottom: 1px solid var(--ke); }
 .logo { margin-right: auto; }
-.logo img { height: 66px; width: auto; }
-.dau nav { display: flex; gap: 10px; }
-.dau nav a { display: grid; place-items: center; min-height: 48px; padding: 8px 22px; border: 1.5px solid transparent; border-radius: 999px; background: linear-gradient(var(--kem), var(--kem)) padding-box, var(--anh-kim) border-box; color: #3a2900; font: 700 1.25rem/1.2 Philosopher, Mulish, sans-serif; text-decoration: none; white-space: nowrap; }
-.dau nav a:hover { box-shadow: 0 3px 10px rgb(170 122 10 / .28); }
-.dau nav a[aria-current] { background: var(--anh-kim) border-box; box-shadow: inset 0 2px 1px rgb(255 255 255 / .6), 0 3px 8px rgb(170 122 10 / .28); }
+.logo img { height: 90px; width: auto; }
+.dau nav { display: flex; }
+.dau nav a { position: relative; display: grid; place-items: center; min-height: 56px; padding: 6px 22px; color: var(--chu); font: 700 1.4375rem/1.2 Philosopher, Mulish, sans-serif; text-decoration: none; white-space: nowrap; transition: color .15s; }
+.dau nav a + a::before { content: ""; position: absolute; left: 0; top: 50%; width: 1px; height: 22px; margin-top: -11px; background: #d9b04a; }
+.dau nav a::after { content: ""; position: absolute; left: 22px; right: 22px; bottom: 5px; height: 2px; background: var(--anh-kim); transform: scaleX(0); transition: transform .25s; }
+.dau nav a:hover, .dau nav a[aria-current] { color: var(--vang-dam); }
+.dau nav a:hover::after, .dau nav a[aria-current]::after { transform: none; }
 .dau-goi { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 700; text-decoration: none; font-variant-numeric: tabular-nums; }
+/* Nền đầu trang: dải lụa kem viền chỉ vàng, theo nền banner */
+.dau { background: url(images/nen-lua.svg) 50% 100% / 2400px 110px #fffaf0; }
+
 /* Mở đầu: ảnh chủ spa và form đặt lịch */
 .mo-dau { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); background: var(--nen-anh); }
 .chan-dung { view-transition-name: chu-spa; width: 100%; height: 100%; min-height: 720px; object-fit: cover; object-position: 50% 100%; }
@@ -63,12 +68,15 @@ textarea { display: block; resize: vertical; }
 
 .dich-vu, .lan-dau, .hoi-dap, .duong-di { padding: 76px var(--le) 0; }
 .dich-vu ul { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; margin-top: 24px; }
-.dich-vu li { position: relative; overflow: hidden; border: 1.5px solid transparent; background: linear-gradient(#fff, #fff) padding-box, var(--anh-kim) border-box; border-radius: 20px; transition: box-shadow .15s; }
-.dich-vu li:hover { box-shadow: 0 6px 20px rgb(190 142 30 / .3); }
-.dich-vu h3 { padding: 20px 26px 22px; background: var(--anh-kim); font-size: clamp(1.9rem, 3vw, 2.5rem); line-height: 1.2; }
-.dich-vu h3 a { color: #3a2900; text-decoration: none; }
-.dich-vu h3 a::after { content: ""; position: absolute; inset: 0; border-radius: 20px; }
-.dich-vu li p { padding: 18px 26px 22px; }
+.dich-vu li { position: relative; padding: 38px 40px 36px; background: linear-gradient(160deg, #fffdf8, #fbf2da); box-shadow: inset 0 0 0 1px #e6c876; transition: box-shadow .2s; }
+.dich-vu li::before { content: ""; position: absolute; inset: 7px; border: 1px solid #efdcae; pointer-events: none; transition: border-color .2s; }
+.dich-vu li:hover { box-shadow: inset 0 0 0 1px #cf9a24, 0 10px 30px rgb(170 122 10 / .16); }
+.dich-vu li:hover::before { border-color: #dcb452; }
+.dich-vu h3 { font-size: clamp(2.2rem, 3.6vw, 3rem); line-height: 1.15; }
+.dich-vu h3 a { color: var(--chu); text-decoration: none; }
+.dich-vu h3 a::after { content: ""; position: absolute; inset: 0; }
+.dich-vu h3::after { content: ""; display: block; width: 44px; height: 2px; margin: 14px 0 16px; background: var(--anh-kim); }
+.dich-vu li:hover h3 a { color: var(--vang-dam); }
 .gia { margin-top: 20px; color: var(--chu-nhat); }
 
 .lan-dau, .hoi-dap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 16px 40px; }
@@ -129,12 +137,16 @@ dd { margin-top: 4px; }
 .kenh-fb { background: #1877f2; }
 .kenh-fb svg { width: 32px; height: 32px; }
 
+@media (max-width: 1180px) { .dau { gap: 16px; } .dau nav a { padding-inline: 14px; font-size: 1.3125rem; } .dau nav a::after { left: 14px; right: 14px; } .dau { background-position: calc(50% - 110px) 100%; } }
 @media (max-width: 860px) {
+  .dau { background: url(images/nen-lua-dt.svg) 0 0 / 100% 100% #fffaf0; }
   html { scroll-padding-top: 124px; }
-  .dau { flex-wrap: wrap; gap: 0; height: 114px; padding-block: 4px 10px; }
+  .dau { flex-wrap: wrap; gap: 0; height: 122px; padding-block: 4px 10px; }
   .logo img { height: 54px; }
-  .dau nav { order: 3; display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; width: 100%; }
-  .dau nav a { min-height: 42px; padding: 4px; font-size: 1.0625rem; }
+  .dau nav { order: 3; width: 100%; }
+  .dau nav a { flex: 1 1 auto; min-height: 46px; padding: 4px 0; font-size: clamp(1rem, 5vw, 1.1875rem); }
+  .dau nav a::after { left: 12px; right: 12px; bottom: 4px; }
+  .dich-vu li { padding: 32px 30px 30px; }
   .mo-dich-vu .nut { width: 100%; }
   .mo-dau, .lan-dau, .hoi-dap, .duong-di { grid-template-columns: minmax(0, 1fr); }
   .chan-dung { height: auto; min-height: 0; aspect-ratio: 1; }
