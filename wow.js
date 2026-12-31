@@ -1,32 +1,18 @@
-// Bản wow: lụa vàng (WebGL) và kính soi da theo thanh cuộn
+// Bản wow: lụa vàng (WebGL), kính vàng nghiêng theo chuột ở trang dịch vụ
 const it = matchMedia("(prefers-reduced-motion: reduce)").matches;
-const dau = document.querySelector(".dau"), soi = document.querySelector(".soi"), muc = soi ? [...soi.querySelectorAll("li")] : [];
+const dau = document.querySelector(".dau"), dichVuChu = document.querySelector(".dich-vu");
 const kinhDv = document.querySelector(".vong-dv"), man = document.querySelector(".man");
-const vong = document.querySelector(".vong i"), kep = (x) => Math.min(1, Math.max(0, x));
-// Màn hình quá thấp hoặc máy tắt hiệu ứng: xếp 4 dịch vụ lần lượt, không ghim kính
-const tinh = it || !soi || innerHeight < 600;
-if (!tinh) document.documentElement.classList.add("dong");
 
 function cuon() {
   dau.classList.toggle("cuon", scrollY > 30);
   if (kinhDv && !it) kinhDv.style.setProperty("--xoay", `${scrollY / innerHeight * 260}deg`);
-  if (tinh) return;
-  const o = soi.getBoundingClientRect();
-  const p = kep((dau.offsetHeight - o.top) / (o.height - innerHeight + dau.offsetHeight));
-  const s = p * 4, dang = Math.min(3, Math.floor(s + .12));
-  vong.style.setProperty("--xoay", `${p * 540}deg`);
-  muc.forEach((m, i) => {
-    if (i) m.style.setProperty("--mo", kep((s - i + .5) / .5).toFixed(3));
-    m.classList.toggle("dang", i === dang);
-    m.classList.toggle("qua", s >= i + 1 && i < 3);
-  });
 }
 addEventListener("scroll", cuon, { passive: true });
 addEventListener("resize", cuon);
 cuon();
 
-// Nút đặt lịch trong kính: chọn sẵn dịch vụ rồi cuộn tới form
-soi?.addEventListener("click", (e) => {
+// Nút đặt lịch trong ô dịch vụ: chọn sẵn dịch vụ rồi cuộn tới form
+dichVuChu?.addEventListener("click", (e) => {
   const a = e.target.closest("[data-dv]");
   if (!a) return;
   e.preventDefault();
@@ -102,7 +88,7 @@ void main() {
   if (it) ve(0);
   else {
     // Ngừng vẽ khi đã cuộn qua phần có lụa, để đỡ tốn pin
-    const lap = (t) => { cu = 0; if ((soi || man).getBoundingClientRect().bottom > 0) { ve(t); cu = requestAnimationFrame(lap); } };
+    const lap = (t) => { cu = 0; if ((dichVuChu || man).getBoundingClientRect().bottom > 0) { ve(t); cu = requestAnimationFrame(lap); } };
     const chay = () => { if (!cu) cu = requestAnimationFrame(lap); };
     addEventListener("scroll", chay, { passive: true });
     chay();
